@@ -1,0 +1,29 @@
+# Entorno y secretos (NUNCA subir a GitHub)
+.env
+.env.*
+!.env.example
+/PME_privado/database.php
+/PME_privado/database_prod.php
+*.pem
+*.cer
+*.key
+*.p12
+*.pfx
+
+# Dependencias de Composer
+/PME_privado/entra/vendor/
+/vendor/
+
+# Archivos subidos, evidencias y respaldos
+/PME_privado/evidencias/*.bin
+/PME_privado/evidencias_qa118/*.bin
+/PME_privado/RESPALDOS/
+*.zip
+*.rar
+*.bak
+*.log
+
+# Metadatos de sistema operativo (Windows / macOS)
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
