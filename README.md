@@ -17,7 +17,7 @@ Plataforma PME Gerencial con autenticación Microsoft Entra ID (OIDC + PKCE + `c
    cd PME_privado/entra
    composer install --no-dev --optimize-autoloader
    ```
-3. Copiar `.env.example` a `.env` en la raíz del proyecto y completar credenciales y dominio (`APP_ENV=production`, `PME_ALLOWED_HOST=tu-dominio.com`, `PME_REQUIRE_HTTPS=true`, `DB_*`, `ENTRA_*`).
+3. Copiar `.env.example` a `.env` en la raíz del proyecto y completar credenciales y URL pública (`APP_ENV=production`, `APP_URL=https://tu-dominio.com`, `PME_ALLOWED_IPS=*` para acceso desde internet o lista de IPs para red interna, `DB_*`, `ENTRA_TENANT_ID`, `ENTRA_CLIENT_ID`). Si defines `APP_URL`, el sistema deriva automáticamente el host permitido, la exigencia de HTTPS y `ENTRA_REDIRECT_URI` (`<APP_URL>/auth/callback.php`).
 4. Ejecutar las migraciones de base de datos (crea la tabla `pme_migraciones` y aplica únicamente las pendientes):
    ```bash
    php database/migrate.php

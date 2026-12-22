@@ -109,6 +109,24 @@ if (!defined('PME_ENV')) {
     define('PME_ENV', pmeEnv('APP_ENV', 'production'));
 }
 
+$pmeAppUrl = rtrim(pmeEnv('APP_URL', ''), '/');
+$pmeAppParts = $pmeAppUrl !== '' ? parse_url($pmeAppUrl) : false;
+$pmeAppScheme = is_array($pmeAppParts) ? strtolower((string) ($pmeAppParts['scheme'] ?? '')) : '';
+$pmeAppHostOnly = is_array($pmeAppParts) ? strtolower((string) ($pmeAppParts['host'] ?? '')) : '';
+$pmeAppPort = is_array($pmeAppParts) && isset($pmeAppParts['port']) ? ':' . (int) $pmeAppParts['port'] : '';
+$pmeAppHost = $pmeAppHostOnly !== '' ? $pmeAppHostOnly . $pmeAppPort : '';
+$pmeAppOrigin = ($pmeAppScheme !== '' && $pmeAppHost !== '') ? ($pmeAppScheme . '://' . $pmeAppHost) : '';
+
+if (!defined('PME_APP_SCHEME')) {
+    define('PME_APP_SCHEME', $pmeAppScheme);
+}
+if (!defined('PME_APP_HOST')) {
+    define('PME_APP_HOST', $pmeAppHost);
+}
+if (!defined('PME_APP_ORIGIN')) {
+    define('PME_APP_ORIGIN', $pmeAppOrigin);
+}
+
 $pmeDefaultDb = 'pme_katoki';
 if (pmeEnv('DB_DATABASE') === '' && is_file(PME_PRIVADO_DIR . '/database.php')) {
     $legacyCfg = require PME_PRIVADO_DIR . '/database.php';

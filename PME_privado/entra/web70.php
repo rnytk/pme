@@ -20,7 +20,7 @@ function pmeIpPermitida70(string $ip, string $reglasCsv): bool
     }
     $reglas = array_filter(array_map('trim', explode(',', $reglasCsv)), static fn(string $v): bool => $v !== '');
     foreach ($reglas as $regla) {
-        if ($ip === $regla) {
+        if ($regla === '*' || $ip === $regla) {
             return true;
         }
         if (str_ends_with($regla, '.*')) {
@@ -45,11 +45,12 @@ if (PME_ENV === 'local') {
 $ipPermitida70 = pmeIpPermitida70($ipPme70, $allowedIps);
 
 $isHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
-$requireHttps = pmeEnvBool('PME_REQUIRE_HTTPS', PME_ENV !== 'local');
+$defaultRequireHttps = PME_APP_SCHEME !== '' ? (PME_APP_SCHEME === 'https') : (PME_ENV !== 'local');
+$requireHttps = pmeEnvBool('PME_REQUIRE_HTTPS', $defaultRequireHttps);
 
 $rawHost = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
 $hostSinPuerto = explode(':', $rawHost)[0];
-$allowedHostsRaw = pmeEnv('PME_ALLOWED_HOST', '');
+$allowedHostsRaw = pmeEnv('PME_ALLOWED_HOST', PME_APP_HOST);
 $allowedHosts = array_filter(array_map('trim', explode(',', strtolower($allowedHostsRaw))), static fn(string $v): bool => $v !== '');
 
 $hostPermitido = PME_ENV === 'local'

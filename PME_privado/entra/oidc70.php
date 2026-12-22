@@ -5,7 +5,7 @@ require_once dirname(__DIR__) . '/bootstrap.php';
 
 define('TENANT70', pmeEnv('ENTRA_TENANT_ID', ''));
 define('CLIENT70', pmeEnv('ENTRA_CLIENT_ID', ''));
-define('REDIRECT70', pmeEnv('ENTRA_REDIRECT_URI', ''));
+define('REDIRECT70', pmeEnv('ENTRA_REDIRECT_URI', PME_APP_ORIGIN !== '' ? PME_APP_ORIGIN . '/auth/callback.php' : ''));
 define('BASE70', 'https://login.microsoftonline.com/' . TENANT70);
 define('TOKEN70', BASE70 . '/oauth2/v2.0/token');
 
